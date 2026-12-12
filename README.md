@@ -19,7 +19,12 @@ With Git and Elan installed, run these commands from the repository root. The pr
 ```bash
 lake exe cache get
 lake build
+lake env lean tests/ProofAxioms.lean
 ```
+
+The audit checks transitive axioms in the compiled proof modules. It rejects new dependencies on
+`sorryAx` and any axioms outside Lean's standard set. The known unfinished theorems are listed in
+[the audit](tests/ProofAxioms.lean).
 
 Lean accepts unfinished proofs with a warning. To check a particular declaration’s dependencies, run the following from the same directory. An unfinished dependency appears as `sorryAx`.
 
